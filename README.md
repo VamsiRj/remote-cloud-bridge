@@ -8,7 +8,7 @@ The project follows **clean architecture** principles with clear separation of c
 
 ```
 ai-compliance/
-├── app.py                    # Streamlit UI entry point
+├── app.py                    # Application entry point
 ├── policies.yaml             # Compliance policies configuration
 ├── requirements.txt          # Python dependencies
 ├── .env.example             # Environment variables template
@@ -41,8 +41,12 @@ ai-compliance/
 │   ├── explain_usecase.py  # Explanation generation orchestration
 │   └── services.py         # ComplianceService façade
 │
-└── ui/                     # (Future: UI components)
-    └── __init__.py
+├── ui/                     # User interface layer
+│   ├── __init__.py
+│   └── streamlit_app.py    # Streamlit UI implementation
+│
+└── data/                   # Data generation utilities
+    └── synthetic_generator.py
 ```
 
 ## 🎯 Key Components
@@ -66,6 +70,10 @@ ai-compliance/
 - **detect_usecase.py**: Orchestrates feature engineering → anomaly detection → rules → SoD → fusion
 - **explain_usecase.py**: Orchestrates RAG retrieval + Gemini explanation generation
 - **services.py**: `ComplianceService` - main façade wiring all dependencies
+
+### UI Layer
+
+- **streamlit_app.py**: Streamlit-based web interface for compliance monitoring with interactive dashboards, alert management, and explanation generation
 
 ## 🚀 Getting Started
 

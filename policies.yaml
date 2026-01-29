@@ -1,0 +1,26 @@
+version: "1.0"
+updated_at: "2026-01-29"
+policies:
+  - policy_id: "POL-APPROVAL-001"
+    name: "Approval Threshold by Role"
+    severity: "High"
+    rule_expression: "amount > approval_limit"
+    policy_text: "Transactions must be within role-based approval limits."
+
+  - policy_id: "POL-SOD-001"
+    name: "No Self-Approval"
+    severity: "Critical"
+    rule_expression: "initiator_id == approver_id"
+    policy_text: "Initiators cannot approve their own transactions."
+
+  - policy_id: "POL-CONTROL-001"
+    name: "Control Bypass Prohibited"
+    severity: "Critical"
+    rule_expression: "control_bypassed == True"
+    policy_text: "Controls may not be bypassed without compensating control and pre-approval."
+
+  - policy_id: "POL-SPLIT-001"
+    name: "Potential Invoice Splitting"
+    severity: "Medium"
+    rule_expression: "group_by(['vendor_id','date']).rolling_sum('amount', window='1d') > approval_limit"
+    policy_text: "Multiple small invoices must not be used to circumvent approval limits."
